@@ -26,7 +26,7 @@ They're saved in the project's `duet.json` (`packageSettings`) and built into th
 ## Use it
 
 ```duet
-// shell.duet: listen on every page.
+// In the layout every page sits in (a component with an Outlet()): listen on every page.
 On(trigger: Notifications.message, do: ShowMessage(message: "${event.title}: ${event.body}"))
 On(trigger: Notifications.opened, do: Navigate(to: "/orders/${event.orderId}"))
 

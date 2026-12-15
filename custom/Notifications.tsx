@@ -27,6 +27,8 @@ const SCOPE = "/firebase-cloud-messaging-push-scope";
 const KEPT = "duet.notifications.token";
 // A tap that opened the site: ?duet-notification={…} (the service worker's).
 const OPENED = "duet-notification";
+// Registered again once a visit (the trigger starts on each page its layout is drawn on).
+let refreshed = false;
 
 const NEEDED: [string, string][] = [
   ["apiKey", "API key"],
@@ -95,7 +97,10 @@ export const triggers = {
       return;
     }
     // Turned on before: registered again (a token can change, and the visitor may have signed in since).
-    if (permission() === "granted" && localStorage.getItem(KEPT)) register(context, m).catch(() => {});
+    if (!refreshed && permission() === "granted" && localStorage.getItem(KEPT)) {
+      refreshed = true;
+      register(context, m).catch(() => {});
+    }
     return onMessage(m, (payload: MessagePayload) => fire(eventOf(payload)));
   },
 

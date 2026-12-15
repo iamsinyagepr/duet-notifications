@@ -27,8 +27,12 @@ class Notifications {
         return null;
       }
       // Turned on before: registered again (a token can change, and the customer may have signed in since).
-      final settings = await messaging.getNotificationSettings();
-      if (_allowed(settings.authorizationStatus)) unawaited(_register(context, messaging).catchError((_) => ''));
+      // Once a run of the app (the trigger starts on each page its layout is drawn on).
+      if (!_refreshed) {
+        _refreshed = true;
+        final settings = await messaging.getNotificationSettings();
+        if (_allowed(settings.authorizationStatus)) unawaited(_register(context, messaging).catchError((_) => ''));
+      }
       final listening = FirebaseMessaging.onMessage.listen((message) => fire(_event(message)));
       final refreshing = messaging.onTokenRefresh.listen((_) => _register(context, messaging).catchError((_) => ''));
       return () {
@@ -94,6 +98,7 @@ class Notifications {
   };
 
   static bool _startHandled = false;
+  static bool _refreshed = false;
   static bool _registered = false;
   static Future<void>? _starting;
 
