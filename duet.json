@@ -1,0 +1,45 @@
+{
+  "name": "Notifications",
+  "description": "Order updates on the customer's phone and in their browser, even with the app closed: asks their permission, registers the device with the tenant API, and tells the page what arrives and what was tapped.",
+  "package": {
+    "name": "notifications",
+    "version": "0.1.0",
+    "settings": {
+      "apiKey": { "label": "API key", "description": "Firebase console → Project settings → General: Web API key.", "required": true, "order": 1 },
+      "projectId": { "label": "Project ID", "description": "The same Firebase project as the tenant API's FIREBASE_PROJECT_ID, or pushes won't arrive.", "required": true, "order": 2 },
+      "messagingSenderId": { "label": "Sender ID", "description": "Project settings → Cloud Messaging: Sender ID.", "required": true, "order": 3 },
+      "webAppId": { "label": "Web app ID", "description": "Project settings → Your apps → the web app's App ID (1:…:web:…). For the website.", "order": 4 },
+      "vapidKey": { "label": "Web push key", "description": "Project settings → Cloud Messaging → Web Push certificates: the key pair. For the website.", "order": 5 },
+      "androidAppId": { "label": "Android app ID", "description": "Project settings → Your apps → the Android app's App ID (1:…:android:…). For the Android app.", "order": 6 },
+      "iosAppId": { "label": "iOS app ID", "description": "Project settings → Your apps → the iOS app's App ID (1:…:ios:…). For the iPhone app, which also needs its APNs key uploaded to Firebase.", "order": 7 }
+    },
+    "triggers": {
+      "message": {
+        "description": "A notification arrived while the page is open: the phone or browser doesn't show it then, so show it yourself (ShowMessage).",
+        "event": { "title": "string", "body": "string", "orderId": "string", "data": "json" }
+      },
+      "opened": {
+        "description": "The customer tapped a notification, and the app or site opened (or came back) from it: go to the order.",
+        "event": { "title": "string", "body": "string", "orderId": "string", "data": "json" }
+      }
+    },
+    "actions": {
+      "enable": {
+        "description": "Asks the customer's permission, then registers this device with the tenant API, so their order updates come here. Run it from a button: browsers ask only when the customer taps something.",
+        "event": { "permission": "string" }
+      },
+      "disable": {
+        "description": "Stops notifications on this device: unregisters it with the tenant API (do it on sign-out).",
+        "event": {}
+      },
+      "status": {
+        "description": "Whether notifications are on here: permission is granted, denied, default (not asked yet) or unsupported.",
+        "event": { "permission": "string", "enabled": "boolean" }
+      }
+    }
+  },
+  "packages": {
+    "npm": { "firebase": "^13.5.1" },
+    "pub": { "firebase_core": "^4.14.0", "firebase_messaging": "^16.6.0" }
+  }
+}
