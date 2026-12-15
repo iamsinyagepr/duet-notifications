@@ -62,7 +62,8 @@ class Notifications {
     'enable': (params, context) async {
       final messaging = await _messaging(context);
       final settings = await messaging.requestPermission();
-      if (settings.authorizationStatus == AuthorizationStatus.denied) {
+      if (settings.authorizationStatus == AuthorizationStatus.denied ||
+          settings.authorizationStatus == AuthorizationStatus.deniedPermanently) {
         throw StateError("Notifications are turned off for this app: allow them in the phone's settings.");
       }
       if (!_allowed(settings.authorizationStatus)) throw StateError("Notifications weren't turned on.");
@@ -87,7 +88,7 @@ class Notifications {
         final status = (await messaging.getNotificationSettings()).authorizationStatus;
         final permission = switch (status) {
           AuthorizationStatus.authorized || AuthorizationStatus.provisional => 'granted',
-          AuthorizationStatus.denied => 'denied',
+          AuthorizationStatus.denied || AuthorizationStatus.deniedPermanently => 'denied',
           AuthorizationStatus.notDetermined => 'default',
         };
         return {'permission': permission, 'enabled': permission == 'granted' && _registered};
