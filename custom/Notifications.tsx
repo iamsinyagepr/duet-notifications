@@ -21,9 +21,11 @@ interface Context {
 type Event = Record<string, unknown>;
 
 const APP = "duet-notifications";
-const WORKER = "/duet-notifications-sw.js";
+// Both under the site's base path: "/", or "/<repo>/" on GitHub Pages.
+const BASE = import.meta.env.BASE_URL ?? "/";
+const WORKER = BASE + "duet-notifications-sw.js";
 // Firebase's own scope for its push worker: nothing else of the site's is under it.
-const SCOPE = "/firebase-cloud-messaging-push-scope";
+const SCOPE = BASE + "firebase-cloud-messaging-push-scope";
 const KEPT = "duet.notifications.token";
 // A tap that opened the site: ?duet-notification={…} (the service worker's).
 const OPENED = "duet-notification";

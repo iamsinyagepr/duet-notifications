@@ -10,16 +10,18 @@ self.addEventListener("notificationclick", (event) => {
   event.stopImmediatePropagation();
   event.notification.close();
   const message = { notification: sent.notification ?? {}, data: sent.data ?? {} };
+  // The site is where this worker is: "/", or "/<repo>/" on GitHub Pages.
+  const site = new URL("./", self.location.href);
   event.waitUntil(
     (async () => {
       const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-      const open = windows.find((client) => new URL(client.url).origin === self.location.origin);
+      const open = windows.find((client) => client.url.startsWith(site.href));
       if (open) {
         await open.focus();
         open.postMessage({ type: "duet-notification", message });
         return;
       }
-      await self.clients.openWindow("/?duet-notification=" + encodeURIComponent(JSON.stringify(message)));
+      await self.clients.openWindow(site.href + "?duet-notification=" + encodeURIComponent(JSON.stringify(message)));
     })(),
   );
 });
