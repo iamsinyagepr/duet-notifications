@@ -3,7 +3,7 @@
   "description": "Order updates on the customer's phone and in their browser, even with the app closed: asks their permission, registers the device with the tenant API, and tells the page what arrives and what was tapped.",
   "package": {
     "name": "notifications",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "settings": {
       "apiKey": { "label": "API key", "description": "Firebase console → Project settings → General: Web API key.", "required": true, "order": 1 },
       "projectId": { "label": "Project ID", "description": "The same Firebase project as the tenant API's FIREBASE_PROJECT_ID, or pushes won't arrive.", "required": true, "order": 2 },
